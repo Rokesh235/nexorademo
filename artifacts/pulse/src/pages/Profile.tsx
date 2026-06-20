@@ -108,11 +108,12 @@ export default function ProfilePage() {
             <button
               onClick={handleFollow}
               disabled={toggleFollow.isPending}
-              className={`px-4 py-1.5 rounded-xl text-sm font-semibold transition-all ${
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-150 hover:brightness-110 active:scale-95 ${
                 isFollowing
-                  ? "border border-border text-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30"
-                  : "bg-primary text-primary-foreground hover:opacity-90"
+                  ? "border border-slate-200 text-slate-600 hover:border-rose-300 hover:text-rose-500 hover:bg-rose-50"
+                  : "text-white"
               }`}
+              style={!isFollowing ? { backgroundColor: "#E11D48" } : {}}
             >
               {toggleFollow.isPending ? "..." : isFollowing ? "Following" : "Follow"}
             </button>
@@ -142,8 +143,8 @@ export default function ProfilePage() {
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`flex-1 text-sm py-1.5 rounded-lg font-medium capitalize transition-all ${
-              tab === t ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+            className={`flex-1 text-sm py-1.5 rounded-lg font-medium capitalize transition-all duration-150 ${
+              tab === t ? "bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
             }`}
           >
             {t}
