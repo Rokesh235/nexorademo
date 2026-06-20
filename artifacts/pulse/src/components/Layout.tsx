@@ -32,24 +32,37 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <aside className="w-64 flex-shrink-0 fixed top-0 left-0 h-full border-r border-border bg-card flex flex-col z-10">
         {/* Logo */}
         <div className="px-6 py-5 border-b border-border">
-          <h1 className="font-bold tracking-tight text-[#ff0000] text-[30px]">NEXORA</h1>
+          <h1
+            className="font-extrabold tracking-tight text-2xl"
+            style={{ color: "#E11D48" }}
+          >
+            NEXORA
+          </h1>
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = location === href;
             return (
               <Link
                 key={href}
                 href={href}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group ${
                   active
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-foreground hover:bg-secondary"
+                    ? "bg-rose-50 text-rose-600"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
-                <Icon size={18} />
+                {active && (
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-r-full bg-rose-600" />
+                )}
+                <Icon
+                  size={18}
+                  className={`transition-colors duration-150 ${
+                    active ? "text-rose-600" : "text-slate-400 group-hover:text-slate-700"
+                  }`}
+                />
                 {label}
               </Link>
             );
@@ -58,20 +71,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
         {/* User footer */}
         {user && (
-          <div className="px-3 pb-4 border-t border-border pt-3 space-y-2">
+          <div className="px-3 pb-4 border-t border-border pt-3 space-y-1">
             <Link
               href={`/profile/${user.id}`}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-secondary transition-all"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 transition-all duration-150"
             >
               <Avatar name={user.displayName} avatarUrl={user.avatarUrl} size="sm" />
               <div className="min-w-0">
-                <p className="text-sm font-semibold truncate">{user.displayName}</p>
-                <p className="text-xs text-muted-foreground truncate">@{user.username}</p>
+                <p className="text-sm font-bold text-slate-900 truncate">{user.displayName}</p>
+                <p className="text-xs text-slate-400 truncate">@{user.username}</p>
               </div>
             </Link>
             <button
               onClick={handleLogout}
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-all duration-150"
             >
               <LogOut size={16} />
               Sign out
@@ -79,9 +92,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         )}
       </aside>
+
       {/* Main content */}
       <main className="flex-1 ml-64 min-h-screen">
-        <div className="max-w-2xl mx-auto px-4 py-6">
+        <div className="max-w-2xl mx-auto px-4 py-8">
           {children}
         </div>
       </main>

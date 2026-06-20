@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useLoginUser, useCreateUser, getGetSessionQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Zap } from "lucide-react";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -56,32 +55,58 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="w-full max-w-sm">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-            <Zap size={28} className="text-primary-foreground fill-primary-foreground" />
-          </div>
-          <h1 className="text-3xl font-bold text-foreground">Pulse</h1>
-          <p className="text-muted-foreground text-sm mt-1">Your social space</p>
+    <div className="min-h-screen flex" style={{ background: "#F8FAFC" }}>
+      {/* Left panel — branding */}
+      <div
+        className="hidden lg:flex flex-col justify-between w-5/12 p-12"
+        style={{ background: "linear-gradient(145deg, #E11D48 0%, #9f1239 100%)" }}
+      >
+        <div>
+          <h1 className="text-3xl font-extrabold tracking-tight text-white">NEXORA</h1>
         </div>
+        <div>
+          <p className="text-white/90 text-3xl font-bold leading-tight mb-4">
+            Where global<br />innovation lives.
+          </p>
+          <p className="text-white/60 text-sm leading-relaxed">
+            Discover breakthroughs in AI, space exploration, green energy, and more — shared by the people who care most.
+          </p>
+        </div>
+        <p className="text-white/30 text-xs">© 2026 Nexora</p>
+      </div>
 
-        <div className="bg-card border border-card-border rounded-2xl p-6 shadow-sm">
+      {/* Right panel — auth form */}
+      <div className="flex-1 flex items-center justify-center px-6 py-12">
+        <div className="w-full max-w-sm">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-slate-900 mb-1">
+              {mode === "login" ? "Welcome back" : "Create your account"}
+            </h2>
+            <p className="text-sm text-slate-500">
+              {mode === "login"
+                ? "Sign in to continue to Nexora."
+                : "Join the global innovation community."}
+            </p>
+          </div>
+
           {/* Mode toggle */}
-          <div className="flex bg-secondary rounded-xl p-1 mb-5">
+          <div className="flex bg-slate-100 rounded-xl p-1 mb-6">
             <button
               onClick={() => { setMode("login"); setError(""); }}
-              className={`flex-1 text-sm py-1.5 rounded-lg font-medium transition-all ${
-                mode === "login" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
+              className={`flex-1 text-sm py-2 rounded-lg font-semibold transition-all duration-150 ${
+                mode === "login"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-500 hover:text-slate-700"
               }`}
             >
               Sign in
             </button>
             <button
               onClick={() => { setMode("register"); setError(""); }}
-              className={`flex-1 text-sm py-1.5 rounded-lg font-medium transition-all ${
-                mode === "register" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
+              className={`flex-1 text-sm py-2 rounded-lg font-semibold transition-all duration-150 ${
+                mode === "register"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-500 hover:text-slate-700"
               }`}
             >
               Create account
@@ -91,21 +116,22 @@ export default function LoginPage() {
           {mode === "login" ? (
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-foreground block mb-1.5">Username</label>
+                <label className="text-sm font-semibold text-slate-700 block mb-1.5">Username</label>
                 <input
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="your_username"
-                  className="w-full border border-input rounded-xl px-3 py-2 text-sm bg-background outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100 transition-all duration-150 text-slate-900 placeholder:text-slate-400"
                   autoFocus
                 />
               </div>
-              {error && <p className="text-xs text-destructive">{error}</p>}
+              {error && <p className="text-xs text-rose-500 font-medium">{error}</p>}
               <button
                 type="submit"
                 disabled={!username.trim() || loginUser.isPending}
-                className="w-full bg-primary text-primary-foreground py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
+                className="w-full py-3 rounded-full text-sm font-bold text-white transition-all duration-150 hover:brightness-110 active:scale-95 disabled:opacity-40"
+                style={{ backgroundColor: "#E11D48" }}
               >
                 {loginUser.isPending ? "Signing in..." : "Sign in"}
               </button>
@@ -113,41 +139,42 @@ export default function LoginPage() {
           ) : (
             <form onSubmit={handleRegister} className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-foreground block mb-1.5">Display name</label>
+                <label className="text-sm font-semibold text-slate-700 block mb-1.5">Display name</label>
                 <input
                   type="text"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Your Name"
-                  className="w-full border border-input rounded-xl px-3 py-2 text-sm bg-background outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100 transition-all duration-150 text-slate-900 placeholder:text-slate-400"
                   autoFocus
                 />
               </div>
               <div>
-                <label className="text-sm font-medium text-foreground block mb-1.5">Username</label>
+                <label className="text-sm font-semibold text-slate-700 block mb-1.5">Username</label>
                 <input
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="your_username"
-                  className="w-full border border-input rounded-xl px-3 py-2 text-sm bg-background outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100 transition-all duration-150 text-slate-900 placeholder:text-slate-400"
                 />
               </div>
-              {error && <p className="text-xs text-destructive">{error}</p>}
+              {error && <p className="text-xs text-rose-500 font-medium">{error}</p>}
               <button
                 type="submit"
                 disabled={!username.trim() || !displayName.trim() || createUser.isPending}
-                className="w-full bg-primary text-primary-foreground py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
+                className="w-full py-3 rounded-full text-sm font-bold text-white transition-all duration-150 hover:brightness-110 active:scale-95 disabled:opacity-40"
+                style={{ backgroundColor: "#E11D48" }}
               >
                 {createUser.isPending ? "Creating..." : "Create account"}
               </button>
             </form>
           )}
-        </div>
 
-        <p className="text-center text-xs text-muted-foreground mt-4">
-          No password needed. Just your username.
-        </p>
+          <p className="text-center text-xs text-slate-400 mt-6">
+            No password needed — just your username.
+          </p>
+        </div>
       </div>
     </div>
   );

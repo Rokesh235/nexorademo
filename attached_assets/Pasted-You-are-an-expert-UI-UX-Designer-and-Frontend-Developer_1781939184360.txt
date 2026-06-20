@@ -1,0 +1,33 @@
+You are an expert UI/UX Designer and Frontend Developer. Your task is to completely redesign and upgrade the frontend of the "Nexora" social media web application to make it highly attractive, premium, engaging, and modern. 
+
+The application is a platform focused on sharing "current innovations around the world" (e.g., breakthroughs in AI, tech, science, green energy, space exploration).
+
+Follow these strict design guidelines and layout changes:
+
+### 1. Brand Identity & Color Palette
+* **Primary Color:** Use the exact red/crimson shade from the "NEXORA" logo at the top left (#E11D48 or equivalent vibrant red) as the primary brand color. Use this for active states, primary buttons, and critical UI accents.
+* **Secondary Colors:** Use a clean, modern neutral palette (e.g., slate/gray scales like #0F172A for text, #F8FAFC for backgrounds) to give the application a high-tech, clean look.
+
+### 2. Typography & Visual Hierarchy
+* **Fonts:** Use a modern sans-serif font family (like Inter or Roboto).
+* **Text Hierarchy:** Make user display names prominent and bold (font-weight: 700, deep slate color). Make handles (@username) and timestamps a lighter, muted gray.
+* **Readability:** Increase the body text line-height to 1.5 or 1.6 to ensure readability for innovation news and technical descriptions.
+
+### 3. Left Sidebar & Navigation Redesign
+* **Clean Navigation:** Remove the bulky purple active block. Instead, use a subtle tint of the primary red color for the active menu item background, or use a crisp vertical red indicator bar on the left edge of the active link.
+* **Icons & Micro-interactions:** Use modern, uniform stroke-based icons. Add smooth CSS transitions so icons and text lift slightly or change color on hover.
+* **Profile Section:** The user profile shortcut at the bottom left should feature a clean, perfectly circular avatar and neatly aligned text.
+
+### 4. Innovation Feed & Post Card Redesign
+* **Card Layout:** Give every post card soft, rounded corners (border-radius: 16px) and a very gentle, subtle drop shadow (e.g., box-shadow: 0 4px 20px rgba(0,0,0,0.04)) instead of harsh borders.
+* **Image Integration:** Every post must now support an embedded image display. The image should be beautifully integrated within the post card, featuring clean aspect ratios (like 16:9), slight border-rounding (8px to 12px), and a matching text description caption underneath it.
+* **Action Buttons:** Redesign the Like and Comment sections under the posts. The icons should use sleek outline vectors. When a user hovers over the Like icon, it should smoothly transition to a vibrant pinkish-red; hovering over the Comment icon should turn a tech-focused teal or blue.
+
+### 5. "What's on your mind?" Feed Input Box
+* **Engaging UI:** Make the creation area feel premium. The input box should feature a placeholder text like "Share a new global innovation...". 
+* **Media Attachment Button:** Include a clean icon button to allow users to attach images or media to their post.
+* **Post Button:** Turn the "Post" button into a pill-shaped button filled with the primary red brand color, utilizing a sleek hover effect.
+
+### 6. Extra Modern Enhancements
+* Implement smooth layout animations for when new posts are added to the feed.
+* Ensure the entire feed layout uses whitespace elegantly, giving elements breathing room to feel open and high-end.

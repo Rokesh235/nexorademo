@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -50,55 +50,55 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* LIGHT MODE - Violet/Indigo with Coral/Rose */
+/* LIGHT MODE — Crimson / Slate */
 :root {
-  --background: 252 50% 99%;
-  --foreground: 250 40% 15%;
-  --border: 252 20% 90%;
-  --input: 252 20% 90%;
-  --ring: 260 70% 60%;
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 347 77% 50%;
   --card: 0 0% 100%;
-  --card-foreground: 250 40% 15%;
-  --card-border: 252 20% 90%;
+  --card-foreground: 222 47% 11%;
+  --card-border: 214 32% 91%;
   --popover: 0 0% 100%;
-  --popover-foreground: 250 40% 15%;
-  --popover-border: 252 20% 90%;
-  --primary: 260 70% 60%;
+  --popover-foreground: 222 47% 11%;
+  --popover-border: 214 32% 91%;
+  --primary: 347 77% 50%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 252 20% 95%;
-  --secondary-foreground: 250 40% 15%;
-  --muted: 252 20% 95%;
-  --muted-foreground: 250 20% 45%;
-  --accent: 350 80% 65%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 199 89% 48%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --app-font-sans: 'Plus Jakarta Sans', sans-serif;
+  --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: 250 40% 10%;
-  --foreground: 252 50% 95%;
-  --border: 250 30% 20%;
-  --input: 250 30% 20%;
-  --ring: 260 70% 60%;
-  --card: 250 40% 13%;
-  --card-foreground: 252 50% 95%;
-  --card-border: 250 30% 20%;
-  --popover: 250 40% 13%;
-  --popover-foreground: 252 50% 95%;
-  --popover-border: 250 30% 20%;
-  --primary: 260 70% 60%;
+  --background: 222 47% 8%;
+  --foreground: 210 40% 96%;
+  --border: 217 33% 18%;
+  --input: 217 33% 18%;
+  --ring: 347 77% 50%;
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 96%;
+  --card-border: 217 33% 18%;
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 96%;
+  --popover-border: 217 33% 18%;
+  --primary: 347 77% 50%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 250 30% 20%;
-  --secondary-foreground: 252 50% 95%;
-  --muted: 250 30% 20%;
-  --muted-foreground: 250 20% 70%;
-  --accent: 350 80% 65%;
+  --secondary: 217 33% 18%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 217 33% 18%;
+  --muted-foreground: 215 20% 60%;
+  --accent: 199 89% 48%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
@@ -110,5 +110,6 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    line-height: 1.6;
   }
 }
