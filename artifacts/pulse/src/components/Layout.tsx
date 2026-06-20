@@ -33,7 +33,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {/* Logo */}
         <div className="px-6 py-5 border-b border-border">
           <h1 className="text-xl font-bold text-primary tracking-tight">Pulse</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">Your social space</p>
         </div>
 
         {/* Nav */}
