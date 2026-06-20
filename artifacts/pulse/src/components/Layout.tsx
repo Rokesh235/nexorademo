@@ -32,7 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <aside className="w-64 flex-shrink-0 fixed top-0 left-0 h-full border-r border-border bg-card flex flex-col z-10">
         {/* Logo */}
         <div className="px-6 py-5 border-b border-border">
-          <h1 className="text-xl font-bold text-primary tracking-tight">Pulse</h1>
+          <h1 className="font-bold tracking-tight text-[#ff0000] text-[30px]">NEXORA</h1>
         </div>
 
         {/* Nav */}
@@ -79,7 +79,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         )}
       </aside>
-
       {/* Main content */}
       <main className="flex-1 ml-64 min-h-screen">
         <div className="max-w-2xl mx-auto px-4 py-6">
