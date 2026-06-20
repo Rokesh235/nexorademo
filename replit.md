@@ -1,6 +1,6 @@
-# [Project name]
+# Nexora
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A modern social media platform for sharing global innovations — AI, tech, science, green energy, and space exploration.
 
 ## Run & Operate
 
@@ -22,23 +22,54 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- **Frontend:** `artifacts/pulse/` — React + Vite + Tailwind CSS
+- **Backend:** `artifacts/api-server/` — Express 5 + esbuild
+- **Database:** `lib/db/` — PostgreSQL + Drizzle ORM + drizzle-zod
+- **API Contract:** `lib/api-spec/openapi.yaml` — OpenAPI 3.1, Orval codegen
+- **Theme:** `artifacts/pulse/src/index.css` — Tailwind CSS 4 theme tokens
+- **Auth hook:** `artifacts/pulse/src/hooks/use-auth.tsx` — wraps useGetSession
+- **Dark mode:** `artifacts/pulse/src/hooks/use-dark-mode.tsx`
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **Contract-first API:** OpenAPI spec defines all endpoints; Orval generates React Query hooks + Zod schemas. Server validates inputs with Zod, frontend uses generated hooks.
+- **In-memory sessions:** Signed cookies (`sid`) with a 7-day expiry. No JWT or OAuth. Simple and sufficient for this app.
+- **Monorepo with pnpm:** Shared packages (`lib/db`, `lib/api-client-react`, `lib/api-spec`) avoid code duplication between frontend and backend.
+- **Composite keys:** `likes` and `follows` tables use composite primary keys (user_id, post_id) and (follower_id, following_id) for data integrity.
+- **Dark mode via CSS class:** `dark` class on `document.documentElement` toggles CSS variables. Preference persists in `localStorage`.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Nexora is a social media platform where users share and discover innovations around the world. Features include:
+
+- **User profiles** with avatars, bios, and follow/unfollow
+- **Posts** with text, images, likes, comments, and share
+- **Three feeds** — global (all posts), trending (most liked), and personal (followed users)
+- **Search** across posts and users with keyword highlighting
+- **Dark mode** with a persistent toggle
+- **Settings** for editing profile, avatar, bio, and theme
+- **No passwords** — username-only sign-in for simplicity
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Brand name: "Nexora" (not Pulse)
+- Primary color: `#E11D48` crimson red
+- Secondary: slate neutrals (`#F8FAFC` background, `#0F172A` text)
+- Font: Inter
+- No password auth — username-only
+- User wants local setup guide + GitHub support
+- See `LOCAL_SETUP.md` for full local development instructions
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `pnpm --filter @workspace/api-spec run codegen` after any OpenAPI spec change
+- `pnpm --filter @workspace/db run push` after any schema change
+- `pnpm run typecheck:libs` before typechecking leaf packages if lib changes are made
+- The `PORT` env var is required for both frontend (Vite) and backend (Express)
+- `BASE_PATH` env var is required for the frontend (use `/` for local dev)
+- `SESSION_SECRET` env var is required for the backend (or it falls back to "pulse-secret")
+- `.env` files are NOT committed to git — use `.env.example` as templates
+- See `LOCAL_SETUP.md` for all env var locations and local setup steps
 
 ## Pointers
 
