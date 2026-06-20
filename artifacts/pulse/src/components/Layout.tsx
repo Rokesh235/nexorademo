@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useDarkMode } from "@/hooks/use-dark-mode";
 import { useLogoutUser } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import Avatar from "@/components/Avatar";
-import { Home, TrendingUp, Rss, Users, LogOut, Settings, Moon, Sun } from "lucide-react";
+import { Home, TrendingUp, Rss, Users, LogOut, Settings, Moon, Sun, Search } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
@@ -16,10 +17,11 @@ const navItems = [
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
   const queryClient = useQueryClient();
   const logout = useLogoutUser();
   const { isDark, toggle } = useDarkMode();
+  const [searchValue, setSearchValue] = useState("");
 
   const handleLogout = () => {
     logout.mutate(undefined, {
@@ -27,6 +29,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         queryClient.clear();
       },
     });
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchValue.trim();
+    if (!q) return;
+    navigate(`/search?q=${encodeURIComponent(q)}`);
   };
 
   return (
@@ -38,7 +47,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <h1 className="font-extrabold tracking-tight text-2xl" style={{ color: "#E11D48" }}>
             NEXORA
           </h1>
-          {/* Dark mode toggle */}
           <button
             onClick={toggle}
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-150"
@@ -48,8 +56,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
+        {/* Search bar */}
+        <div className="px-3 pt-3 pb-1">
+          <form onSubmit={handleSearch}>
+            <div className="relative">
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none" />
+              <input
+                type="text"
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+                placeholder="Search posts & people..."
+                className="w-full pl-8 pr-3 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-rose-300 dark:focus:border-rose-700 focus:bg-white dark:focus:bg-slate-900 outline-none text-slate-700 dark:text-slate-300 placeholder:text-slate-400 dark:placeholder:text-slate-600 transition-all duration-150"
+              />
+            </div>
+          </form>
+        </div>
+
         {/* Nav */}
-        <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+        <nav className="flex-1 px-3 py-2 space-y-0.5 overflow-y-auto">
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = location === href;
             return (

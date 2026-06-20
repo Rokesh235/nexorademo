@@ -13,6 +13,7 @@ import PostDetailPage from "@/pages/PostDetail";
 import ProfilePage from "@/pages/Profile";
 import DiscoverPage from "@/pages/Discover";
 import SettingsPage from "@/pages/Settings";
+import SearchPage from "@/pages/Search";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -45,6 +46,7 @@ function AppRoutes() {
         <Route path="/profile/:id" component={ProfilePage} />
         <Route path="/users" component={DiscoverPage} />
         <Route path="/settings" component={SettingsPage} />
+        <Route path="/search" component={SearchPage} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
