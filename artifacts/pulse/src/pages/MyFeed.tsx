@@ -8,8 +8,9 @@ import { Rss } from "lucide-react";
 export default function MyFeedPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const { data: posts, isLoading } = useGetFeed(user?.id ?? 0, {
-    query: { enabled: !!user },
+  const userId = user?.id ?? 0;
+  const { data: posts, isLoading } = useGetFeed(userId, {
+    query: { enabled: !!user, queryKey: getGetFeedQueryKey(userId) },
   });
   const deletePost = useDeletePost();
 

@@ -8,6 +8,7 @@ import {
   useGetFollowing,
   useToggleFollow,
   useDeletePost,
+  getGetUserQueryKey,
   getGetUserPostsQueryKey,
   getGetUserStatsQueryKey,
   getGetFollowersQueryKey,
@@ -29,19 +30,19 @@ export default function ProfilePage() {
   const [tab, setTab] = useState<ProfileTab>("posts");
 
   const { data: profileUser, isLoading: userLoading } = useGetUser(profileId, {
-    query: { enabled: !!profileId },
+    query: { enabled: !!profileId, queryKey: getGetUserQueryKey(profileId) },
   });
   const { data: stats } = useGetUserStats(profileId, {
-    query: { enabled: !!profileId },
+    query: { enabled: !!profileId, queryKey: getGetUserStatsQueryKey(profileId) },
   });
   const { data: posts } = useGetUserPosts(profileId, {
-    query: { enabled: !!profileId && tab === "posts" },
+    query: { enabled: !!profileId && tab === "posts", queryKey: getGetUserPostsQueryKey(profileId) },
   });
   const { data: followers, refetch: refetchFollowers } = useGetFollowers(profileId, {
-    query: { enabled: !!profileId && tab === "followers" },
+    query: { enabled: !!profileId && tab === "followers", queryKey: getGetFollowersQueryKey(profileId) },
   });
   const { data: following } = useGetFollowing(profileId, {
-    query: { enabled: !!profileId && tab === "following" },
+    query: { enabled: !!profileId && tab === "following", queryKey: getGetFollowingQueryKey(profileId) },
   });
 
   const toggleFollow = useToggleFollow();

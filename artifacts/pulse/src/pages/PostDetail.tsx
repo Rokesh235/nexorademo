@@ -36,10 +36,10 @@ export default function PostDetailPage() {
   const [comment, setComment] = useState("");
 
   const { data: post, isLoading: postLoading } = useGetPost(postId, {
-    query: { enabled: !!postId },
+    query: { enabled: !!postId, queryKey: getGetPostQueryKey(postId) },
   });
   const { data: comments, isLoading: commentsLoading } = useGetPostComments(postId, {
-    query: { enabled: !!postId },
+    query: { enabled: !!postId, queryKey: getGetPostCommentsQueryKey(postId) },
   });
   const createComment = useCreateComment();
   const deleteComment = useDeleteComment();

@@ -85,10 +85,14 @@ cp .env.example .env
 ```
 PORT=5173
 BASE_PATH=/
+VITE_API_URL=http://localhost:5000
 ```
 
 - `PORT` — Vite dev server port (default 5173)
 - `BASE_PATH` — must be `/` for local dev
+- `VITE_API_URL` — backend URL so the API client knows where to send requests
+  - Vite's proxy automatically forwards `/api` to this URL during development
+  - When you build the app (production), the API client uses this URL directly
 
 ### 4c. DB Library (`lib/db/.env`)
 ```bash
@@ -286,17 +290,9 @@ You forgot to create `artifacts/pulse/.env` or `artifacts/api-server/.env`. The 
 
 ### API and frontend can't connect to each other
 - Make sure the API server is running on port 5000
-- The frontend automatically talks to `/api/...` via the same origin (since it's a proxy setup in production)
-- For local dev, you may need a Vite proxy. Add this to `vite.config.ts` inside the `server` block:
-
-```js
-proxy: {
-  "/api": {
-    target: "http://localhost:5000",
-    changeOrigin: true,
-  },
-},
-```
+- The frontend uses a Vite proxy to forward `/api` requests to the backend during development
+- Check that `VITE_API_URL` is set correctly in `artifacts/pulse/.env` (default: `http://localhost:5000`)
+- If you change the backend port, update `VITE_API_URL` to match
 
 ### Build fails on first run
 Run `pnpm --filter @workspace/api-spec run codegen` first to generate the API client hooks.

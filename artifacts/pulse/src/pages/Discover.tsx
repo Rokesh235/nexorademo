@@ -3,6 +3,7 @@ import {
   useToggleFollow,
   useGetFollowing,
   getGetFollowingQueryKey,
+  getListUsersQueryKey,
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
@@ -12,9 +13,9 @@ import { Users } from "lucide-react";
 
 export default function DiscoverPage() {
   const { user: currentUser } = useAuth();
-  const { data: users, isLoading } = useListUsers();
+  const { data: users, isLoading } = useListUsers({ query: { queryKey: getListUsersQueryKey() } });
   const { data: following } = useGetFollowing(currentUser?.id ?? 0, {
-    query: { enabled: !!currentUser },
+    query: { enabled: !!currentUser, queryKey: getGetFollowingQueryKey(currentUser?.id ?? 0) },
   });
   const queryClient = useQueryClient();
   const toggleFollow = useToggleFollow();

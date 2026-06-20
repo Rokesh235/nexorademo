@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useSearch } from "wouter";
-import { useListPosts, useListUsers } from "@workspace/api-client-react";
+import { useListPosts, useListUsers, getListPostsQueryKey, getListUsersQueryKey } from "@workspace/api-client-react";
 import { useAuth } from "@/hooks/use-auth";
 import PostCard from "@/components/PostCard";
 import Avatar from "@/components/Avatar";
@@ -13,8 +13,8 @@ export default function SearchPage() {
   const q = (params.get("q") ?? "").trim().toLowerCase();
 
   const { user } = useAuth();
-  const { data: posts } = useListPosts({ query: { enabled: q.length > 0 } });
-  const { data: users } = useListUsers({ query: { enabled: q.length > 0 } });
+  const { data: posts } = useListPosts({ query: { enabled: q.length > 0, queryKey: getListPostsQueryKey() } });
+  const { data: users } = useListUsers({ query: { enabled: q.length > 0, queryKey: getListUsersQueryKey() } });
 
   const matchedPosts = useMemo(() => {
     if (!q || !posts) return [];

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { eq, sql, desc } from "drizzle-orm";
+import { eq, sql, desc, and } from "drizzle-orm";
 import { db, postsTable, usersTable, likesTable, commentsTable } from "@workspace/db";
 import {
   CreatePostBody,
@@ -130,11 +130,10 @@ router.post("/posts/:id/like", async (req, res): Promise<void> => {
   const [existing] = await db
     .select()
     .from(likesTable)
-    .where(eq(likesTable.postId, postId))
-    .where(eq(likesTable.userId, userId));
+    .where(and(eq(likesTable.postId, postId), eq(likesTable.userId, userId)));
 
   if (existing) {
-    await db.delete(likesTable).where(eq(likesTable.postId, postId)).where(eq(likesTable.userId, userId));
+    await db.delete(likesTable).where(and(eq(likesTable.postId, postId), eq(likesTable.userId, userId)));
   } else {
     await db.insert(likesTable).values({ postId, userId });
   }

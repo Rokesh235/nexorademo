@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { eq, sql } from "drizzle-orm";
+import { eq, sql, and } from "drizzle-orm";
 import { db, usersTable, postsTable, likesTable, followsTable, commentsTable } from "@workspace/db";
 import {
   CreateUserBody,
@@ -177,14 +177,12 @@ router.post("/users/:id/follow", async (req, res): Promise<void> => {
   const [existing] = await db
     .select()
     .from(followsTable)
-    .where(eq(followsTable.followerId, followerId))
-    .where(eq(followsTable.followingId, followingId));
+    .where(and(eq(followsTable.followerId, followerId), eq(followsTable.followingId, followingId)));
 
   if (existing) {
     await db
       .delete(followsTable)
-      .where(eq(followsTable.followerId, followerId))
-      .where(eq(followsTable.followingId, followingId));
+      .where(and(eq(followsTable.followerId, followerId), eq(followsTable.followingId, followingId)));
     res.json({ following: false });
   } else {
     await db.insert(followsTable).values({ followerId, followingId });
